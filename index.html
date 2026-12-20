@@ -63,6 +63,10 @@
     .topbar { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1.5px dashed var(--line); }
     .label, .theme { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
     .label { padding:7px 10px; border:1.5px solid var(--ink); transform:rotate(-1.5deg); }
+    .github-link { width:34px; height:34px; display:grid; place-items:center; color:var(--ink); border:1.5px solid var(--ink); background:var(--paper); box-shadow:2px 2px 0 var(--ink); transition:transform .15s, box-shadow .15s; }
+    .github-link:hover { transform:translate(2px,2px); box-shadow:none; }
+    .github-link:focus-visible { outline:3px solid #547f19; outline-offset:3px; }
+    .github-link svg { width:19px; height:19px; fill:currentColor; }
     .theme { color:var(--muted); display:flex; align-items:center; gap:7px; }
     .theme::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); border:1px solid var(--ink); }
     .hero { padding-top:34px; padding-bottom:30px; }
@@ -116,7 +120,7 @@
   <main class="card" aria-labelledby="name">
     <div class="card-inner">
     <div class="card-face is-visible" id="front-face">
-    <header class="topbar"><span class="label">Developer card</span></header>
+    <header class="topbar"><span class="label">Developer card</span><a class="github-link" href="https://github.com/Jay-Odedra-1884" target="_blank" rel="noopener noreferrer" aria-label="Visit Jay Odedra on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.18 1.75 3.13 1.23.1-.72.39-1.23.7-1.52-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg></a></header>
     <section class="hero">
       <p class="eyebrow">A little about me</p>
       <h1 id="name">Jay Odedra</h1><br>
@@ -139,6 +143,7 @@
     </footer>
     </div>
     <div class="card-face" id="back-face" aria-hidden="true">
+      <header class="topbar"><span class="label">Developer card</span><a class="github-link" href="https://github.com/Jay-Odedra-1884" target="_blank" rel="noopener noreferrer" aria-label="Visit Jay Odedra on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.18 1.75 3.13 1.23.1-.72.39-1.23.7-1.52-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg></a></header>
       <section class="back-content">
         <p class="eyebrow">Get in touch</p>
         <h2 class="back-heading">Let’s connect.</h2>
