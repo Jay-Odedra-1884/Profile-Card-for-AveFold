@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>Jay Odedra — Fullstack Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20221e;
+      --paper: #fffef9;
+      --muted: #77766e;
+      --accent: #d5f07c;
+      --line: rgba(32, 34, 30, .24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      color: var(--ink);
+      background-color: #f5f1e8;
+      background-image: radial-gradient(rgba(32,34,30,.12) .65px, transparent .65px);
+      background-size: 8px 8px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+    /* .card is the 3D stage; .card-inner turns over; each face carries its own border, corners and shadow. */
+    .card {
+      width: min(100%, 570px);
+      position: relative;
+      perspective: 1600px;
+      transform: rotate(-.35deg);
+    }
+    .card-inner {
+      display: grid;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .8s cubic-bezier(.65,.05,.25,1);
+    }
+    .card.flipped .card-inner { transform: rotateY(180deg); }
+    .card-face {
+      grid-area: 1 / 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 18px 15px 20px 14px;
+      box-shadow: 7px 8px 0 rgba(32,34,30,.13), 0 20px 50px rgba(32,34,30,.08);
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .card-face > .footer { margin-top:auto; }
+    #front-face { transform: rotateY(0deg); }
+    #back-face { transform: rotateY(180deg); }
+    .card-face::before { content:""; position:absolute; inset:5px; border:1px solid var(--line); border-radius:12px; pointer-events:none; }
+    .topbar, .hero, .section, .footer { position: relative; padding-left: clamp(22px, 6vw, 38px); padding-right: clamp(22px, 6vw, 38px); }
+    .topbar { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1.5px dashed var(--line); }
+    .label, .theme { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .label { padding:7px 10px; border:1.5px solid var(--ink); transform:rotate(-1.5deg); }
+    .theme { color:var(--muted); display:flex; align-items:center; gap:7px; }
+    .theme::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); border:1px solid var(--ink); }
+    .hero { padding-top:34px; padding-bottom:30px; }
+    .eyebrow { margin:0 0 10px; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { display:inline-block; margin:0 0 16px; font-size:clamp(40px, 10vw, 66px); line-height:.98; letter-spacing:-.065em; font-weight:900; }
+    h1::after { content:""; display:block; width:94%; height:7px; margin:4px 0 0 2px; border-top:3px solid var(--ink); border-radius:50%; transform:rotate(-1deg); }
+    .role { display:inline-block; margin:0; padding:10px 13px; border:1.7px solid var(--ink); box-shadow:3px 3px 0 var(--ink); font-size:clamp(14px, 3.8vw, 18px); font-weight:800; letter-spacing:.045em; text-transform:uppercase; transform:rotate(.5deg); }
+    .spark { margin-left:12px; font-size:23px; vertical-align:middle; }
+    .section { padding-top:23px; padding-bottom:24px; border-top:1.5px dashed var(--line); }
+    .section-title { display:flex; align-items:center; gap:12px; margin:0 0 15px; font-size:12px; letter-spacing:.16em; text-transform:uppercase; }
+    .section-title::after { content:""; height:1px; flex:1; border-top:2px dashed rgba(32,34,30,.3); }
+    .bio { margin:0; padding-left:14px; border-left:2px solid var(--accent); font-family:Georgia, "Times New Roman", serif; font-size:clamp(16px, 4vw, 19px); line-height:1.65; }
+    .note { display:inline-block; margin:14px 0 0; padding:7px 11px; border:1.5px solid var(--ink); border-radius:99px; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; transform:rotate(-.7deg); }
+    .skills { display:flex; flex-wrap:wrap; gap:9px; }
+    .skill { padding:8px 12px; background:var(--paper); border:1.5px solid var(--ink); box-shadow:2px 2px 0 var(--ink); font-size:14px; font-weight:700; transform:rotate(-1deg); }
+    .skill:nth-child(even) { transform:rotate(1deg); }
+    .skill:first-child { background:var(--accent); }
+    .caption { margin:16px 0 0; color:var(--muted); font-family:Georgia, "Times New Roman", serif; font-size:14px; font-style:italic; }
+    .footer { min-height:76px; display:flex; align-items:center; justify-content:flex-end; gap:15px; border-top:1.5px dashed var(--line); }
+    .status { display:flex; align-items:center; gap:8px; padding:8px 11px; border:1px dashed var(--ink); border-radius:99px; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .status::before { content:""; width:7px; height:7px; border-radius:50%; background:#84bd53; box-shadow:0 0 0 3px rgba(132,189,83,.18); }
+    button { font:inherit; cursor:pointer; }
+    .download { padding:10px 14px; color:var(--ink); background:var(--accent); border:1.7px solid var(--ink); box-shadow:3px 3px 0 var(--ink); font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; transition:transform .15s, box-shadow .15s; }
+    .download:hover { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+    .download:focus-visible { outline:3px solid #547f19; outline-offset:4px; }
+    .download:active { transform:translate(3px,3px); box-shadow:none; }
+    .actions { display:flex; align-items:center; gap:12px; }
+    .flip { padding:10px 14px; color:var(--ink); background:var(--paper); border:1.7px solid var(--ink); box-shadow:3px 3px 0 var(--ink); font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; transition:transform .15s, box-shadow .15s; }
+    .flip:hover { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+    .flip:focus-visible { outline:3px solid #547f19; outline-offset:4px; }
+    .back-content { padding:28px clamp(22px, 6vw, 38px) 24px; }
+    .back-heading { margin:20px 0 8px; font-size:clamp(34px, 9vw, 54px); line-height:1; letter-spacing:-.05em; }
+    .back-intro { margin:0 0 22px; color:var(--muted); font-family:Georgia,serif; font-size:17px; font-style:italic; }
+    .contact-list { display:grid; gap:12px; }
+    .contact { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; padding:11px 13px; border:1.5px solid var(--ink); box-shadow:2px 2px 0 var(--ink); color:var(--ink); text-decoration:none; overflow-wrap:anywhere; }
+    .contact:nth-child(even) { transform:rotate(.5deg); }
+    .contact-label { min-width:58px; color:var(--muted); font-size:10px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
+    .contact-value { font-size:15px; font-weight:700; }
+    @media (max-width:420px) {
+      .actions { flex-wrap:wrap; justify-content:flex-end; gap:9px; }
+      .flip, .download { padding:9px 10px; font-size:10px; letter-spacing:.07em; }
+      .contact { gap:5px 9px; }
+      .contact-label { min-width:42px; }
+      .contact-value { font-size:clamp(12px, 4vw, 15px); }
+    }
+    @media (prefers-reduced-motion:reduce) { .card-inner { transition:none; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <div class="card-inner">
+    <div class="card-face is-visible" id="front-face">
+    <header class="topbar"><span class="label">Developer card</span></header>
+    <section class="hero">
+      <p class="eyebrow">A little about me</p>
+      <h1 id="name">Jay Odedra</h1><br>
+      <p class="role">Fullstack Developer</p><span class="spark" aria-hidden="true">✳</span>
+    </section>
+    <section class="section" aria-labelledby="bio-heading">
+      <h2 class="section-title" id="bio-heading">Profile notes</h2>
+      <p class="bio">I am a fullstack engineer with nearly 1 year of experience as a software developer. I build end-to-end projects and ship them to production.</p>
+      <p class="note">Building from idea to production</p>
+    </section>
+    <section class="section" aria-labelledby="skills-heading">
+      <h2 class="section-title" id="skills-heading">Tech arsenal</h2>
+      <div class="skills" aria-label="Skills">
+        <span class="skill">JavaScript</span><span class="skill">Next.js</span><span class="skill">Node.js</span><span class="skill">Express.js</span><span class="skill">SQL</span>
+      </div>
+      <p class="caption">Tools I use to build across the stack.</p>
+    </section>
+    <footer class="footer">
+      <div class="actions"><button class="flip" type="button" id="flip-card">Flip card</button><button class="download" type="button" id="download-card">Download card</button></div>
+    </footer>
+    </div>
+    <div class="card-face" id="back-face" aria-hidden="true">
+      <section class="back-content">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="back-heading">Let’s connect.</h2>
+        <p class="back-intro">Always happy to talk about ideas and projects.</p>
+        <div class="contact-list">
+          <a class="contact" href="mailto:jayodedra9919@gmail.com"><span class="contact-label">Email</span><span class="contact-value">jayodedra9919@gmail.com</span></a>
+          <a class="contact" href="tel:8160046234"><span class="contact-label">Phone</span><span class="contact-value">8160046234</span></a>
+          <a class="contact" href="https://x.com/JayOdedra1884" target="_blank" rel="noopener noreferrer"><span class="contact-label">X</span><span class="contact-value">@JayOdedra1884</span></a>
+        </div>
+      </section>
+      <footer class="footer"><div class="actions"><button class="flip" type="button" data-flip-card>Back to profile</button><button class="download" type="button" data-download-card>Download card</button></div></footer>
+    </div>
+    </div>
+  </main>
+  <script>
+    const downloadButton = document.querySelector('#download-card');
+    const flipCard = () => {
+      const card = document.querySelector('.card');
+      const front = document.querySelector('#front-face');
+      const back = document.querySelector('#back-face');
+      const isBack = card.classList.toggle('flipped');
+      front.setAttribute('aria-hidden', String(isBack));
+      back.setAttribute('aria-hidden', String(!isBack));
+    };
+    document.querySelector('#flip-card').addEventListener('click', flipCard);
+    document.querySelector('[data-flip-card]').addEventListener('click', flipCard);
+    document.querySelector('[data-download-card]').addEventListener('click', () => downloadButton.click());
+    downloadButton.addEventListener('click', () => {
+      // Draw a standalone SVG (no foreignObject or outside resources), then export it as PNG.
+      const esc = (value) => value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[char]));
+      const card = document.querySelector('.card');
+      const showingBack = card.classList.contains('flipped');
+      const width = Math.max(320, Math.round(card.getBoundingClientRect().width));
+      const pad = width < 400 ? 25 : 38;
+      const inner = width - pad * 2;
+      const lineHeight = 29;
+      const wrap = (text, maxWidth, fontSize, weight = 400) => {
+        const measure = document.createElement('canvas').getContext('2d');
+        measure.font = `${weight} ${fontSize}px Georgia`;
+        const lines = [];
+        let line = '';
+        text.split(/\s+/).forEach((word) => {
+          const next = line ? `${line} ${word}` : word;
+          if (line && measure.measureText(next).width > maxWidth) { lines.push(line); line = word; }
+          else line = next;
+        });
+        if (line) lines.push(line);
+        return lines;
+      };
+      const bio = 'I am a fullstack engineer with nearly 1 year of experience as a software developer. I build end-to-end projects and ship them to production.';
+      const bioLines = wrap(bio, inner - 18, 18);
+      const bioTop = 246;
+      const bioBottom = bioTop + bioLines.length * lineHeight;
+      const skillsTop = bioBottom + 115;
+      const height = skillsTop + 285;
+      // Default font-family/fill are only added when `extra` does not set them (duplicate attributes make the SVG invalid).
+      const text = (x, y, value, size, weight = 400, extra = '') => {
+        const family = /font-family=/.test(extra) ? '' : 'font-family="Trebuchet MS,Segoe UI,sans-serif"';
+        const fill = /\bfill=/.test(extra) ? '' : 'fill="#20221e"';
+        return `<text x="${x}" y="${y}" ${family} font-size="${size}" font-weight="${weight}" ${fill} ${extra}>${esc(value)}</text>`;
+      };
+      const frontSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * 2}" height="${height * 2}" viewBox="0 0 ${width} ${height}">
+        <rect width="100%" height="100%" fill="#fffef9"/><rect x="6" y="6" width="${width - 12}" height="${height - 12}" rx="15" fill="none" stroke="#20221e" stroke-width="2"/><rect x="11" y="11" width="${width - 22}" height="${height - 22}" rx="12" fill="none" stroke="#b8b7b0"/>
+        <rect x="${pad}" y="24" width="130" height="30" fill="none" stroke="#20221e" stroke-width="1.5"/>${text(pad + 8, 44, 'DEVELOPER CARD', 11, 800, 'letter-spacing="1"')}
+        <path d="M0 72H${width}" stroke="#aaa99f" stroke-dasharray="4 4"/>${text(pad, 112, 'A LITTLE ABOUT ME', 11, 800, 'letter-spacing="2"')}
+        ${text(pad, 169, 'Jay Odedra', width < 400 ? 44 : 58, 900, 'letter-spacing="-2"')}<path d="M${pad} 181 Q${width / 2} 188 ${width - pad} 179" fill="none" stroke="#20221e" stroke-width="3"/>
+        <rect x="${pad}" y="197" width="${Math.min(inner - 20, 268)}" height="35" fill="#fffef9" stroke="#20221e" stroke-width="1.5"/><rect x="${pad + 3}" y="200" width="${Math.min(inner - 20, 268)}" height="35" fill="none" stroke="#20221e" stroke-width="1"/>${text(pad + 12, 220, 'FULLSTACK DEVELOPER', 14, 800, 'letter-spacing=".5"')}
+        <path d="M0 239H${width}" stroke="#aaa99f" stroke-dasharray="4 4"/>${text(pad, bioTop, 'PROFILE NOTES', 12, 800, 'letter-spacing="1.5"')}<path d="M${pad} ${bioTop + 9}V${bioBottom + 9}" stroke="#d5f07c" stroke-width="3"/>
+        ${bioLines.map((line, i) => text(pad + 14, bioTop + 30 + i * lineHeight, line, 17)).join('')}
+        <rect x="${pad}" y="${bioBottom + 26}" width="${Math.min(inner, 265)}" height="28" rx="14" fill="none" stroke="#20221e"/>${text(pad + 10, bioBottom + 45, 'BUILDING FROM IDEA TO PRODUCTION', 9, 800, 'letter-spacing=".5"')}
+        <path d="M0 ${skillsTop - 14}H${width}" stroke="#aaa99f" stroke-dasharray="4 4"/>${text(pad, skillsTop + 12, 'TECH ARSENAL', 12, 800, 'letter-spacing="1.5"')}
+        ${['JavaScript', 'Next.js', 'Node.js', 'Express.js', 'SQL'].map((skill, i) => { const positions = [[pad, skillsTop + 30], [pad + 110, skillsTop + 30], [pad, skillsTop + 78], [pad + 90, skillsTop + 78], [pad + 195, skillsTop + 78]]; const boxWidth = [100, 76, 75, 95, 53][i]; const x = Math.min(positions[i][0], width - pad - boxWidth); const y = positions[i][1]; return `<rect x="${x}" y="${y}" width="${boxWidth}" height="32" fill="${i === 0 ? '#d5f07c' : '#fffef9'}" stroke="#20221e" stroke-width="1.5"/>${text(x + 9, y + 21, skill, 13, 700)}`; }).join('')}
+        ${text(pad, skillsTop + 137, 'Tools I use to build across the stack.', 13, 400, 'font-family="Georgia,serif" font-style="italic" fill="#77766e"')}
+        <path d="M0 ${height - 64}H${width}" stroke="#aaa99f" stroke-dasharray="4 4"/><rect x="${width - pad - 148}" y="${height - 48}" width="148" height="31" fill="#d5f07c" stroke="#20221e" stroke-width="1.5"/>${text(width - pad - 137, height - 28, 'JAY ODEDRA', 11, 900, 'letter-spacing="1"')}
+      </svg>`;
+      const backSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * 2}" height="${height * 2}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#fffef9"/><rect x="6" y="6" width="${width - 12}" height="${height - 12}" rx="15" fill="none" stroke="#20221e" stroke-width="2"/><rect x="11" y="11" width="${width - 22}" height="${height - 22}" rx="12" fill="none" stroke="#b8b7b0"/><rect x="${pad}" y="24" width="130" height="30" fill="none" stroke="#20221e" stroke-width="1.5"/>${text(pad + 8, 44, 'DEVELOPER CARD', 11, 800, 'letter-spacing="1"')}<path d="M0 72H${width}" stroke="#aaa99f" stroke-dasharray="4 4"/>${text(pad, 112, 'GET IN TOUCH', 11, 800, 'letter-spacing="2"')}${text(pad, 174, 'Let’s connect.', width < 400 ? 39 : 50, 900, 'letter-spacing="-2"')}${text(pad, 210, 'Always happy to talk about ideas and projects.', 14, 400, 'font-family="Georgia,serif" font-style="italic" fill="#77766e"')}<path d="M0 239H${width}" stroke="#aaa99f" stroke-dasharray="4 4"/>${[['EMAIL', 'jayodedra9919@gmail.com'], ['PHONE', '8160046234'], ['X', '@JayOdedra1884']].map((item, i) => { const y = 275 + i * 66; return `<rect x="${pad}" y="${y}" width="${inner}" height="48" fill="#fffef9" stroke="#20221e" stroke-width="1.5"/><text x="${pad + 12}" y="${y + 29}" font-family="Trebuchet MS,Segoe UI,sans-serif" font-size="10" font-weight="900" letter-spacing="1" fill="#77766e">${item[0]}</text>${text(pad + 75, y + 30, item[1], item[0] === 'EMAIL' && width < 400 ? 12 : 15, 700)}`; }).join('')}<path d="M0 ${height - 64}H${width}" stroke="#aaa99f" stroke-dasharray="4 4"/>${text(width - pad - 137, height - 28, 'JAY ODEDRA', 11, 900, 'letter-spacing="1"')}</svg>`;
+      const svg = showingBack ? backSvg : frontSvg;
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = width * 2;
+        canvas.height = height * 2;
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((png) => {
+          if (!png) { downloadButton.textContent = 'Download failed'; return; }
+          const link = document.createElement('a');
+          link.download = 'jay-odedra-profile-card.png';
+          link.href = URL.createObjectURL(png);
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        }, 'image/png');
+      };
+      image.onerror = (error) => {
+        console.error('Card image could not be rendered', error);
+        URL.revokeObjectURL(url);
+        downloadButton.textContent = 'Download failed';
+        window.setTimeout(() => { downloadButton.textContent = 'Download card'; }, 1800);
+      };
+      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      image.src = url;
+    });
+  </script>
+</body>
+</html>
